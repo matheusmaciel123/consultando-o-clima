@@ -41,7 +41,20 @@ function updateUI(data) {
     errorMessage.classList.add('hidden');
 
     cityName.textContent = `${data.location.name}, ${data.location.region}`;
-    localTime.textContent = `Hora local: ${data.location.localtime}`;
+    const [datePart, timePart] = data.location.localtime.split(' ');
+const [year, month, day] = datePart.split('-');
+const formattedDate = new Date(`${year}-${month}-${day}T${timePart}`);
+
+const formattedDateTime = new Intl.DateTimeFormat('pt-BR', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit'
+}).format(formattedDate);
+
+localTime.textContent = `Hora local: ${formattedDateTime}`;
 
     weatherIcon.src = `https:${data.current.condition.icon}`;
     weatherIcon.alt = data.current.condition.text;
